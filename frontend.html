@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Placement Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .notification-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="text-2xl">🎓</div>
+                    <div class="text-2xl font-bold text-indigo-600">CampusConnect</div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#dashboard" class="text-gray-600 hover:text-indigo-600 transition duration-300">Dashboard</a>
+                    <a href="#opportunities" class="text-gray-600 hover:text-indigo-600 transition duration-300">Opportunities</a>
+                    <a href="#applications" class="text-gray-600 hover:text-indigo-600 transition duration-300">Applications</a>
+                    <a href="#analytics" class="text-gray-600 hover:text-indigo-600 transition duration-300">Analytics</a>
+                    
+                    <div class="relative">
+                        <button id="notifications-btn" class="relative p-2 text-gray-600 hover:text-indigo-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                            </svg>
+                            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center notification-badge">3</span>
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center space-x-3">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%234f46e5'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-family='Arial' font-size='14' font-weight='bold'%3EJS%3C/text%3E%3C/svg%3E" alt="Profile" class="w-8 h-8 rounded-full">
+                        <span class="text-sm font-medium">John Smith</span>
+                    </div>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg pt-20 pb-16">
+        <div class="max-w-7xl mx-auto px-4 text-center text-white fade-in">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Your Gateway to Career Success</h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">Streamlined internships, placements, and career opportunities</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="showSection('opportunities')" class="bg-white text-indigo-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">
+                    Browse Opportunities
+                </button>
+                <button onclick="showSection('profile')" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 transition duration-300">
+                    Update Profile
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">Dashboard Overview</h2>
+            
+            <!-- Stats Cards -->
+            <div class="grid md:grid-cols-4 gap-6 mb-12">
+                <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6 rounded-lg card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-blue-100">Active Applications</p>
+                            <p class="text-3xl font-bold">12</p>
+                        </div>
+                        <div class="text-4xl opacity-80">📋</div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-green-500 to-green-600 text-white p-6 rounded-lg card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-green-100">Interviews Scheduled</p>
+                            <p class="text-3xl font-bold">3</p>
+                        </div>
+                        <div class="text-4xl opacity-80">🎯</div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-purple-500 to-purple-600 text-white p-6 rounded-lg card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-purple-100">Profile Completeness</p>
+                            <p class="text-3xl font-bold">85%</p>
+                        </div>
+                        <div class="text-4xl opacity-80">👤</div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-orange-500 to-orange-600 text-white p-6 rounded-lg card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-orange-100">Skill Matches</p>
+                            <p class="text-3xl font-bold">24</p>
+                        </div>
+                        <div class="text-4xl opacity-80">⚡</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4">Recent Applications</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-white rounded-lg">
+                            <div>
+                                <p class="font-medium">Software Developer Intern</p>
+                                <p class="text-sm text-gray-600">TechCorp Solutions</p>
+                            </div>
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Under Review</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-4 bg-white rounded-lg">
+                            <div>
+                                <p class="font-medium">Data Analyst Trainee</p>
+                                <p class="text-sm text-gray-600">DataFlow Inc</p>
+                            </div>
+                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Interview Scheduled</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-4 bg-white rounded-lg">
+                            <div>
+                                <p class="font-medium">Web Developer</p>
+                                <p class="text-sm text-gray-600">Creative Studios</p>
+                            </div>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Applied</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4">Upcoming Interviews</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-white rounded-lg border-l-4 border-indigo-500">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="font-medium">Technical Interview</p>
+                                    <p class="text-sm text-gray-600">TechCorp Solutions</p>
+                                    <p class="text-sm text-indigo-600 mt-1">Tomorrow, 2:00 PM</p>
+                                </div>
+                                <button class="text-indigo-600 hover:text-indigo-800">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 bg-white rounded-lg border-l-4 border-green-500">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="font-medium">HR Round</p>
+                                    <p class="text-sm text-gray-600">DataFlow Inc</p>
+                                    <p class="text-sm text-green-600 mt-1">Friday, 10:30 AM</p>
+                                </div>
+                                <button class="text-green-600 hover:text-green-800">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opportunities Section -->
+    <section id="opportunities" class="py-16 bg-gray-50" style="display: none;">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">Available Opportunities</h2>
+                <div class="flex space-x-4">
+                    <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500">
+                        <option>All Departments</option>
+                        <option>Computer Science</option>
+                        <option>Electronics</option>
+                        <option>Mechanical</option>
+                    </select>
+                    <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500">
+                        <option>All Types</option>
+                        <option>Internship</option>
+                        <option>Full-time</option>
+                        <option>Part-time</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- Opportunity Card 1 -->
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800">Full Stack Developer Intern</h3>
+                            <p class="text-indigo-600 font-medium">TechCorp Solutions</p>
+                        </div>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">95% Match</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="w-20">Duration:</span>
+                            <span>6 months</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="w-20">Stipend:</span>
+                            <span>₹25,000/month</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="w-20">Location:</span>
+                            <span>Bangalore</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-600 mb-2">Required Skills:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">React</span>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">Node.js</span>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">MongoDB</span>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">JavaScript</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-3">
+                        <button onclick="applyForJob('TechCorp Solutions', 'Full Stack Developer Intern')" class="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition duration-300">
+                            Apply Now
+                        </button>
+                        <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-300">
+                            Save
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Opportunity Card 2 -->
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800">Data Science Trainee</h3>
+                            <p class="text-indigo-600 font-medium">DataFlow Analytics</p>
+                        </div>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">78% Match</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="w-20">Duration:</span>
+                            <span>3 months</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="w-20">Stipend:</span>
+                            <span>₹20,000/month</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="w-20">Location:</span>
+                            <span>Mumbai</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-600 mb-2">Required Skills:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-purple-100 text-purple-800 rounded text-xs">Python</span>
+                            <span class="px-2 py-1 bg-purple-100 text-purple-800 rounded text-xs">Pandas</span>
+                            <span class="px-2 py-1 bg-purple-100 text-purple-800 rounded text-xs">SQL</span>
+                            <span class="px-2 py-1 bg-purple-100 text-purple-800 rounded text-xs">Machine Learning</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-3">
+                        <button onclick="applyForJob('DataFlow Analytics', 'Data Science Trainee')" class="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition duration-300">
+                            Apply Now
+                        </button>
+                        <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-300">
+                            Save
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Opportunity Card 3 -->
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800">UI/UX Design Intern</h3>
+                            <p class="text-indigo-600 font-medium">Creative Studios</p>
+                        </div>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">85% Match</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="w-20">Duration:</span>
+                            <span>4 months</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="w-20">Stipend:</span>
+                            <span>₹18,000/month</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="w-20">Location:</span>
+                            <span>Pune</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-600 mb-2">Required Skills:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-pink-100 text-pink-800 rounded text-xs">Figma</span>
+                            <span class="px-2 py-1 bg-pink-100 text-pink-800 rounded text-xs">Adobe XD</span>
+                            <span class="px-2 py-1 bg-pink-100 text-pink-800 rounded text-xs">Prototyping</span>
+                            <span class="px-2 py-1 bg-pink-100 text-pink-800 rounded text-xs">User Research</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-3">
+                        <button onclick="applyForJob('Creative Studios', 'UI/UX Design Intern')" class="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition duration-300">
+                            Apply Now
+                        </button>
+                        <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-300">
+                            Save
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Opportunity Card 4 -->
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800">Mobile App Developer</h3>
+                            <p class="text-indigo-600 font-medium">AppTech Solutions</p>
+                        </div>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">92% Match</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="w-20">Duration:</span>
+                            <span>6 months</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="w-20">Stipend:</span>
+                            <span>₹30,000/month</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="w-20">Location:</span>
+                            <span>Hyderabad</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-600 mb-2">Required Skills:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-xs">React Native</span>
+                            <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-xs">Flutter</span>
+                            <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-xs">Firebase</span>
+                            <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-xs">API Integration</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-3">
+                        <button onclick="applyForJob('AppTech Solutions', 'Mobile App Developer')" class="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition duration-300">
+                            Apply Now
+                        </button>
+                        <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-300">
+                            Save
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications Section -->
+    <section id="applications" class="py-16 bg-white" style="display: none;">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">My Applications</h2>
+            
+            <div class="bg-gray-50 rounded-lg p-6">
+                <div class="space-y-6">
+                    <!-- Application 1 -->
+                    <div class="bg-white rounded-lg p-6 border-l-4 border-yellow-500">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold">Software Developer Intern</h3>
+                                <p class="text-gray-600">TechCorp Solutions</p>
+                                <p class="text-sm text-gray-500 mt-1">Applied on: March 15, 2024</p>
+                            </div>
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Under Review</span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm text-gray-600 mb-2">
+                                <span>Application Progress</span>
+                                <span>60%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-yellow-500 h-2 rounded-full progress-bar" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">View Details</button>
+                            <button class="text-gray-600 hover:text-gray-800 text-sm font-medium">Withdraw</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Application 2 -->
+                    <div class="bg-white rounded-lg p-6 border-l-4 border-green-500">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold">Data Analyst Trainee</h3>
+                                <p class="text-gray-600">DataFlow Inc</p>
+                                <p class="text-sm text-gray-500 mt-1">Applied on: March 12, 2024</p>
+                            </div>
+                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Interview Scheduled</span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm text-gray-600 mb-2">
+                                <span>Application Progress</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full progress-bar" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-50 p-3 rounded-lg mb-4">
+                            <p class="text-sm text-green-800">
+                                <strong>Next:</strong> Technical Interview on March 22, 2024 at 2:00 PM
+                            </p>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">View Details</button>
+                            <button class="text-green-600 hover:text-green-800 text-sm font-medium">Interview Prep</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Application 3 -->
+                    <div class="bg-white rounded-lg p-6 border-l-4 border-blue-500">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold">Web Developer</h3>
+                                <p class="text-gray-600">Creative Studios</p>
+                                <p class="text-sm text-gray-500 mt-1">Applied on: March 10, 2024</p>
+                            </div>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Applied</span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm text-gray-600 mb-2">
+                                <span>Application Progress</span>
+                                <span>25%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-500 h-2 rounded-full progress-bar" style="width: 25%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">View Details</button>
+                            <button class="text-gray-600 hover:text-gray-800 text-sm font-medium">Withdraw</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section id="analytics" class="py-16 bg-gray-50" style="display: none;">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">Placement Analytics</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Department-wise Placement Stats -->
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-xl font-semibold mb-6">Department-wise Placement Rate</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">Computer Science</span>
+                                <span class="text-sm text-gray-600">92%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-500 h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">Electronics</span>
+                                <span class="text-sm text-gray-600">87%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 87%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">Mechanical</span>
+                                <span class="text-sm text-gray-600">78%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-yellow-500 h-2 rounded-full" style="width: 78%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">Civil</span>
+                                <span class="text-sm text-gray-600">65%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-red-500 h-2 rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Monthly Application Trends -->
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-xl font-semibold mb-6">Monthly Application Trends</h3>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div class="p-4 bg-blue-50 rounded-lg">
+                                <p class="text-2xl font-bold text-blue-600">156</p>
+                                <p class="text-sm text-gray-600">Total Applications</p>
+                            </div>
+                            <div class="p-4 bg-green-50 rounded-lg">
+                                <p class="text-2xl font-bold text-green-600">89</p>
+                                <p class="text-sm text-gray-600">Interviews</p>
+                            </div>
+                            <div class="p-4 bg-purple-50 rounded-lg">
+                                <p class="text-2xl font-bold text-purple-600">34</p>
+                                <p class="text-sm text-gray-600">Offers</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <h4 class="font-medium mb-3">Top Recruiting Companies</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">TechCorp Solutions</span>
+                                    <span class="text-sm font-medium">12 hires</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">DataFlow Analytics</span>
+                                    <span class="text-sm font-medium">8 hires</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Creative Studios</span>
+                                    <span class="text-sm font-medium">6 hires</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">AppTech Solutions</span>
+                                    <span class="text-sm font-medium">5 hires</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Skill Demand Analysis -->
+            <div class="mt-8 bg-white rounded-lg p-6 shadow-md">
+                <h3 class="text-xl font-semibold mb-6">Most In-Demand Skills</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <div class="text-3xl mb-2">💻</div>
+                        <p class="font-medium">JavaScript</p>
+                        <p class="text-sm text-gray-600">89% of openings</p>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-lg">
+                        <div class="text-3xl mb-2">🐍</div>
+                        <p class="font-medium">Python</p>
+                        <p class="text-sm text-gray-600">76% of openings</p>
+                    </div>
+                    <div class="text-center p-4 bg-purple-50 rounded-lg">
+                        <div class="text-3xl mb-2">⚛️</div>
+                        <p class="font-medium">React</p>
+                        <p class="text-sm text-gray-600">65% of openings</p>
+                    </div>
+                    <div class="text-center p-4 bg-orange-50 rounded-lg">
+                        <div class="text-3xl mb-2">🗄️</div>
+                        <p class="font-medium">SQL</p>
+                        <p class="text-sm text-gray-600">58% of openings</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profile" class="py-16 bg-white" style="display: none;">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">Student Profile</h2>
+            
+            <form id="profile-form" class="space-y-8">
+                <!-- Personal Information -->
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4">Personal Information</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Full Name</label>
+                            <input type="text" value="John Smith" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Student ID</label>
+                            <input type="text" value="CS2021001" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Department</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500">
+                                <option>Computer Science</option>
+                                <option>Electronics</option>
+                                <option>Mechanical</option>
+                                <option>Civil</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Year</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500">
+                                <option>Final Year</option>
+                                <option>Third Year</option>
+                                <option>Second Year</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">CGPA</label>
+                            <input type="number" step="0.01" value="8.5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Phone</label>
+                            <input type="tel" value="+91 9876543210" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Skills -->
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4">Technical Skills</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Programming Languages</label>
+                            <div class="flex flex-wrap gap-2 mb-2">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">JavaScript</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Python</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Java</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">C++</span>
+                            </div>
+                            <input type="text" placeholder="Add new skill..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Frameworks & Technologies</label>
+                            <div class="flex flex-wrap gap-2 mb-2">
+                                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">React</span>
+                                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Node.js</span>
+                                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">MongoDB</span>
+                                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Git</span>
+                            </div>
+                            <input type="text" placeholder="Add new technology..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Preferences -->
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4">Job Preferences</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Preferred Role Type</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" checked class="mr-2">
+                                    <span>Internship</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" checked class="mr-2">
+                                    <span>Full-time</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2">
+                                    <span>Part-time</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Preferred Locations</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" checked class="mr-2">
+                                    <span>Bangalore</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" checked class="mr-2">
+                                    <span>Mumbai</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2">
+                                    <span>Pune</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2">
+                                    <span>Remote</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button type="submit" class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300">
+                        Update Profile
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>&copy; 2024 CampusConnect. Empowering students for successful careers.</p>
+        </div>
+    </footer>
+
+    <!-- Application Modal -->
+    <div id="application-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold mb-4">Confirm Application</h3>
+            <p class="text-gray-600 mb-6">Are you sure you want to apply for <span id="job-title" class="font-semibold"></span> at <span id="company-name" class="font-semibold"></span>?</p>
+            
+            <div class="mb-6">
+                <label class="block text-gray-700 font-medium mb-2">Cover Letter (Optional)</label>
+                <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500" placeholder="Write a brief cover letter..."></textarea>
+            </div>
+            
+            <div class="flex space-x-4">
+                <button onclick="submitApplication()" class="flex-1 bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300">
+                    Submit Application
+                </button>
+                <button onclick="closeModal()" class="flex-1 border border-gray-300 py-3 rounded-lg font-semibold hover:bg-gray-50 transition duration-300">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation and section management
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = ['dashboard', 'opportunities', 'applications', 'analytics', 'profile'];
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                if (section) {
+                    section.style.display = 'none';
+                }
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+        }
+
+        // Navigation link handlers
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('href').substring(1);
+                showSection(sectionId);
+            });
+        });
+
+        // Job application functionality
+        function applyForJob(company, jobTitle) {
+            document.getElementById('company-name').textContent = company;
+            document.getElementById('job-title').textContent = jobTitle;
+            document.getElementById('application-modal').classList.remove('hidden');
+            document.getElementById('application-modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('application-modal').classList.add('hidden');
+            document.getElementById('application-modal').classList.remove('flex');
+        }
+
+        function submitApplication() {
+            // Simulate application submission
+            closeModal();
+            
+            // Show success notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            notification.textContent = 'Application submitted successfully!';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+            
+            // Update notification badge
+            const badge = document.querySelector('.notification-badge');
+            const currentCount = parseInt(badge.textContent);
+            badge.textContent = currentCount + 1;
+        }
+
+        // Notifications
+        document.getElementById('notifications-btn').addEventListener('click', function() {
+            alert('Notifications:\n\n• Interview scheduled with TechCorp Solutions\n• Application status updated for DataFlow Inc\n• New job matches available');
+        });
+
+        // Profile form submission
+        document.getElementById('profile-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-blue-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            notification.textContent = 'Profile updated successfully!';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            alert('Mobile menu would open here with navigation options!');
+        });
+
+        // Initialize dashboard view
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('dashboard');
+        });
+
+        // Simulate real-time updates
+        setInterval(() => {
+            // Update some stats randomly to show dynamic nature
+            const stats = document.querySelectorAll('.text-3xl.font-bold');
+            if (stats.length > 0) {
+                // Randomly update one stat
+                const randomStat = stats[Math.floor(Math.random() * stats.length)];
+                const currentValue = parseInt(randomStat.textContent);
+                if (Math.random() > 0.7) { // 30% chance to update
+                    randomStat.textContent = currentValue + Math.floor(Math.random() * 3);
+                }
+            }
+        }, 10000); // Update every 10 seconds
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98524f5623451487',t:'MTc1ODg4NDk3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
